@@ -1,0 +1,66 @@
+﻿/*
+Start of styles-index.css
+*/
+.title-index {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.title-index-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.title-index-header h1 {
+  margin: 0;
+  font-size: clamp(24px, 2vw, 34px);
+}
+.index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.index-row {
+  --hover-border:var(--index-stroke, var(--border));
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-left: 7px solid var(--index-stroke);
+  border-radius: 6px;
+  background: #131c2c;
+  width: 100%;
+  text-align: left;
+}
+.index-root-row {
+  margin-bottom: 8px;
+  min-height: 52px;
+  font-size: 20px;
+  font-weight: 900;
+  border-top: 3px solid var(--index-stroke);
+}
+.index-depth-1 { margin-left: 0; font-size: 17px; font-weight: 900; }
+.index-depth-2 { margin-left: 24px; font-size: 16px; font-weight: 800; }
+.index-depth-3 { margin-left: 48px; font-size: 15px; font-weight: 750; }
+.index-depth-4 { margin-left: 72px; font-size: 14px; }
+.index-depth-5 { margin-left: 96px; }
+.index-depth-6 { margin-left: 120px; }
+.index-depth-7 { margin-left: 144px; }
+.index-depth-8 { margin-left: 168px; }
+@media (max-width: 700px) {
+  .index-row { margin-left: 0; }
+  .index-depth-2 { margin-left: 12px; }
+  .index-depth-3 { margin-left: 24px; }
+  .index-depth-4,
+  .index-depth-5,
+  .index-depth-6,
+  .index-depth-7,
+  .index-depth-8 { margin-left: 36px; }
+}
+/*
+End of styles-index.css
+-----------------------
+*/

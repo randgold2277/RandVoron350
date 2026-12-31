@@ -1,0 +1,277 @@
+﻿<!--
+Start of index.html
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Voron Trident 350 Project Organizer</title>
+  <link rel="stylesheet" href="styles-base.css" />
+  <link rel="stylesheet" href="styles-project.css" />
+  <link rel="stylesheet" href="styles-photo.css" />
+  <link rel="stylesheet" href="styles-whiteboard.css" />
+  <link rel="stylesheet" href="styles-outline.css" />
+  <link rel="stylesheet" href="styles-index.css" />
+  <link rel="stylesheet" href="styles-breadcrumb.css" />
+  <link rel="stylesheet" href="styles-family-tree.css" />
+  <link rel="stylesheet" href="styles-outline-tree.css" />
+  <link rel="stylesheet" href="styles-trackers.css" />
+  <link rel="stylesheet" href="styles-touch.css" />
+  <link rel="stylesheet" href="styles-help.css" />
+  <script type="application/json" id="ai-project-context">
+    {
+      "schema": "voron-project-context/v1",
+      "updated": "2026-12-29",
+      "project": {
+        "type": "static browser-based project organizer",
+        "runtime": "plain HTML, CSS, and JavaScript; no package manager or build step",
+        "entrypoint": "index.html",
+        "applicationBootstrap": "app.js",
+        "starterOutline": "project-outline.js",
+        "canonicalChangelog": "help-content.js registerHelp entry with id changelog"
+      },
+      "architecture": {
+        "manual": "Feature help is registered with registerHelp beside feature code; global help and changelog live in help-content.js.",
+        "persistence": "Project state is cached in path/origin-scoped localStorage and, after protected authorization, published to a private Cloudinary raw-JSON record. Tab-scoped settings use sessionStorage.",
+        "assets": "New photos are stored in a Cloudinary folder through Cloudflare Pages Functions; legacy browser-local photos and managed document paths remain compatible.",
+        "cloudinary": "The dedicated Photos page supports public browsing, downloads, aliases, multi-select, dynamic tag filtering, recent/size/name sorting, and protected upload/tag/rename/delete actions. Direct category assignment adds the category as a Cloudinary tag; inherited child-photo display does not add parent tags. Assigned photo tags participate in global project search.",
+        "photoUpload": "Uploads use q_auto:good by default and are limited to 2560 pixels with aspect-ratio-preserving fit. Automatic format selection is applied to delivery URLs, not incoming uploads. Users may uncheck upload optimization. Cloudinary transformations, storage, and bandwidth share the plan credit pool.",
+        "header": "Edit Mode is shown only on pages with an editable View/Edit pair. The Photos shortcut is limited to Home and the Photos page. Site Outline and Change Password are available in Help breadcrumbs. Tracker summaries use four post-layout responsive detail levels for built-in and custom trackers, with wrapped mobile headers defaulting to full detail. View and Edit photo blocks share the same bubbled child-photo toggle.",
+        "categories": "Category hierarchy exposes a single Subcategory concept. Add/delete controls live in the Subcategories header. New leaf entries use part kind internally and become groups when children are added; the obsolete Piece/Branch UI is removed.",
+        "cloudinaryConfiguration": "Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, and PHOTOS_UPLOAD_PASSWORD in Cloudflare Pages; optional CLOUDINARY_FOLDER defaults to voron-website/photos.",
+        "publishing": "Cloudflare Pages serves /api/photos and /api/project-state with Pages Functions. Shared project state is stored in a KV binding and photo binaries remain in Cloudinary. Viewers refresh every 60 seconds and on tab focus.",
+        "sharedProject": "The Cloudflare project-state Pages Function stores a small shared JSON document in KV. Public project reads are allowed through the function; writes require the existing signed photo/upload session token and the latest shared revision to prevent silent concurrent overwrites.",
+        "cloudflare": "Cloudflare Pages functions live under functions/api and require a PROJECT_STATE_KV namespace binding plus the same Cloudinary/PHOTOS_UPLOAD_PASSWORD secrets. See cloudflare-deploy.md.",
+        "editBoundaries": "All project-changing Photos controls and whiteboard/card layout persistence require Edit Mode. Photos View Mode can browse, sort/filter, preview, and download without changing shared state.",
+        "siteReset": "A protected Help section restores project-outline.js, removes all local project edits, and unlinks all page photos. It requires Edit Mode, the edit password, a checked acknowledgement, and typing RESET. Cloudinary source files and the edit password are retained.",
+        "security": "Edit protection is a browser convenience lock. Cloudinary write authorization is checked server-side; secrets never belong in frontend JavaScript."
+      },
+      "review": {
+        "date": "2026-12-29",
+        "status": "review complete; follow-up fixes remain",
+        "validation": [
+          "All JavaScript files passed node --check.",
+          "All local HTML script and stylesheet references existed.",
+          "Home, Outline, Index, Help, Breakdown, Edit Mode, and photo controls rendered without browser runtime errors.",
+          "Legacy photo upload and optimization worked in live browser testing before the Cloudinary migration."
+        ],
+        "openIssues": [
+          {
+            "id": "review-001",
+            "priority": "high",
+            "summary": "Starter outline remains example content and contains the typo 'ier 3'.",
+            "files": ["project-outline.js"]
+          },
+          {
+            "id": "review-002",
+            "priority": "high",
+            "summary": "Default edit password and recovery code are shipped in client-visible configuration; this is not an authorization boundary.",
+            "files": ["edit-auth-config.js", "edit-auth.js"]
+          },
+          {
+            "id": "review-003",
+            "priority": "medium",
+            "summary": "Uploaded documents still use a data URL while managed browser-storage copies and cleanup are incomplete; project photos now use Cloudinary.",
+            "files": ["asset-manager.js", "asset-editor.js", "project-export.js"]
+          },
+          {
+            "id": "review-004",
+            "priority": "medium",
+            "summary": "A category hash is not restored on initial page load; reloading a category URL returns to Home.",
+            "files": ["app.js"]
+          },
+          {
+            "id": "review-005",
+            "priority": "medium",
+            "summary": "The direct category-page delete action bypasses the password and explicit-confirmation workflow used by Outline deletion.",
+            "files": ["project-editor.js", "outline-editor.js"]
+          },
+          {
+            "id": "review-006",
+            "priority": "medium",
+            "summary": "URL normalization accepts arbitrary schemes rather than an explicit safe-scheme allowlist.",
+            "files": ["asset-manager.js", "asset-editor.js", "project-detail.js"]
+          },
+          {
+            "id": "review-007",
+            "priority": "medium",
+            "summary": "General persistence writes do not consistently handle localStorage quota or privacy-mode failures.",
+            "files": ["project-data.js", "project-editor.js", "project-tracker-ui.js"]
+          },
+          {
+            "id": "review-008",
+            "priority": "low",
+            "summary": "Navigation state is split across several globals and history fields, making route initialization and restoration fragile.",
+            "files": ["app.js", "screen-navigation.js"]
+          }
+        ]
+      },
+      "maintenance": [
+        "Keep this block compact, factual, and free of passwords, recovery codes, personal data, or private project content.",
+        "Update review status, dates, validation, and openIssues after meaningful audits or fixes.",
+        "Record user-visible and important implementation changes in the Changelog help section.",
+        "Shared project edits publish through a private Cloudinary JSON record. Download a project snapshot for backup or fallback rather than for normal publishing."
+      ]
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <button id="homeBtn" class="home-brand">
+      <span id="homeTitle">Voron Trident 350 Project</span>
+      <span class="home-subtitle">
+        <svg class="home-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="house-blue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#83bff8" />
+              <stop offset="1" stop-color="#3f78b3" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#house-blue)" stroke="#b8dcff" stroke-width="2" />
+          <path d="M13 33.5 32 17l19 16.5" fill="none" stroke="#eef7ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M18 32v19.5c0 2 1.5 3.5 3.5 3.5h7V42h7v13h7c2 0 3.5-1.5 3.5-3.5V32L32 22Z" fill="#eef7ff" />
+          <path d="M32 22 46 34v17.5c0 2-1.5 3.5-3.5 3.5H39V42h-7Z" fill="#d9edff" opacity=".7" />
+        </svg>
+        <span>Home</span>
+      </span>
+    </button>
+    <input id="search" type="search" placeholder="Filter title, ID, or tag..." />
+    <span id="summaryPill" class="pill">Project Breakdown</span>
+    <span class="spacer"></span>
+    <button id="modeToggleBtn" class="mode-edit" hidden>Enter Edit</button>
+    <button id="quickLockBtn" class="quick-lock-button" type="button" title="Lock Edit Mode" aria-label="Lock Edit Mode" hidden>🔒</button>
+    <button id="photoLibraryBtn" class="mode-view" type="button" hidden>Photos</button>
+    <button id="indexBtn" class="mode-view" title="View full title index">Index</button>
+    <button id="helpBtn" class="help-button" type="button" title="Help and manual" aria-label="Help and manual">?</button>
+  </header>
+  <nav id="breadcrumbs"></nav>
+  <main id="page"></main>
+  <div id="editAuthModal" class="auth-modal" hidden>
+    <form id="editAuthForm" class="auth-card">
+      <h2 id="editAuthTitle">Unlock Edit Mode</h2>
+      <input id="editPassword" type="password" autocomplete="current-password" placeholder="Password" />
+      <input id="sharedPhotoPassword" type="password" autocomplete="off" placeholder="Shared photo/sync password" hidden />
+      <input id="editRecoveryCode" type="password" autocomplete="off" placeholder="Recovery code" hidden />
+      <input id="editNewPassword" type="password" autocomplete="new-password" placeholder="New password" hidden />
+      <input id="editConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirm new password" hidden />
+      <p id="editAuthMessage" class="muted"></p>
+      <div class="row">
+        <button type="submit" class="primary">Unlock</button>
+        <button id="cancelEditAuth" type="button">Cancel</button>
+      </div>
+      <button id="signOutLockBtn" type="button" hidden>Lock Edit Mode</button>
+      <button id="lockChangePasswordBtn" type="button" hidden>Change Password</button>
+      <button id="forgotPasswordBtn" type="button">Forgot password?</button>
+    </form>
+  </div>
+  <div id="deletePageModal" class="auth-modal" hidden>
+    <div class="auth-card">
+      <h2>Confirm Page Deletion</h2>
+      <p id="deletePageSummary" class="muted"></p>
+      <input id="deletePassword" type="password" autocomplete="current-password" placeholder="Edit password" />
+      <label class="delete-confirm-check">
+        <input id="deleteConfirmed" type="checkbox" />
+        <span>I'm absolutely sure I want to delete this.</span>
+      </label>
+      <p id="deletePageError" class="muted"></p>
+      <div class="row">
+        <button id="confirmDeletePage" class="danger" type="button">Confirm Delete</button>
+        <button id="cancelDeletePage" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="outlineConfirmModal" class="auth-modal" hidden>
+    <div class="auth-card">
+      <h2 id="outlineConfirmTitle">Confirm Outline Action</h2>
+      <p id="outlineConfirmMessage" class="muted"></p>
+      <ul id="outlineConfirmChanges" class="outline-confirm-changes" hidden></ul>
+      <div class="row">
+        <button id="outlineConfirmYes" class="primary">Confirm</button>
+        <button id="outlineConfirmNo" type="button">Keep Editing</button>
+      </div>
+    </div>
+  </div>
+  <div id="siteResetModal" class="auth-modal" hidden>
+    <div class="auth-card site-reset-card">
+      <h2>Reset Entire Site</h2>
+      <p id="siteResetSummary" class="muted">This restores the original starter outline, removes all local project edits, and unlinks every photo from project pages. Cloudinary source photos are not deleted.</p>
+      <label class="field">
+        <span>Edit password</span>
+        <input id="siteResetPassword" type="password" autocomplete="current-password" placeholder="Edit password" />
+      </label>
+      <label class="field">
+        <span>Type RESET to confirm</span>
+        <input id="siteResetPhrase" type="text" autocomplete="off" placeholder="RESET" />
+      </label>
+      <label class="delete-confirm-check">
+        <input id="siteResetConfirmed" type="checkbox" />
+        <span>I understand that all local project changes and photo links will be removed.</span>
+      </label>
+      <p id="siteResetError" class="muted"></p>
+      <div class="row">
+        <button id="confirmSiteReset" class="danger" type="button">Reset Site</button>
+        <button id="cancelSiteReset" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="unsyncedEditModal" class="auth-modal" hidden>
+    <div class="auth-card">
+      <h2>Unsynced Project Edits</h2>
+      <p class="muted">These edits have not been published. Choose how to continue before leaving this edit screen.</p>
+      <p id="unsyncedEditMessage" class="muted"></p>
+      <div class="row">
+        <button id="keepUnsyncedEdits" class="primary" type="button">Keep Editing</button>
+        <button id="publishUnsyncedEdits" type="button">Authorize &amp; Publish</button>
+        <button id="revertUnsyncedEdits" class="danger" type="button">Revert Changes</button>
+      </div>
+    </div>
+  </div>
+  <script src="help.js"></script>
+  <script src="help-content.js"></script>
+  <script src="project-storage.js"></script>
+  <script src="asset-manager.js"></script>
+  <script src="touch-gestures.js"></script>
+  <script src="colors.js"></script>
+  <script src="project-outline.js"></script>
+  <script src="project-outline-sync.js"></script>
+  <script src="project-snapshot.js"></script>
+  <script src="project-trackers.js"></script>
+  <script src="project-data.js"></script>
+  <script src="project-views.js"></script>
+  <script src="project-tracker-ui.js"></script>
+  <script src="project-breakdown.js"></script>
+  <script src="index-view.js"></script>
+  <script src="project-detail.js"></script>
+  <script src="home-overview.js"></script>
+  <script src="outline-state.js"></script>
+  <script src="outline-editor.js"></script>
+  <script src="outline-level-editor.js"></script>
+  <script src="family-tree-editor.js"></script>
+  <script src="whiteboard-masks.js"></script>
+  <script src="whiteboard-tools.js"></script>
+  <script src="whiteboard-items.js"></script>
+  <script src="whiteboard-actions.js"></script>
+  <script src="whiteboard-canvas.js"></script>
+  <script src="stamp-emoji.js"></script>
+  <script src="stamp-symbols.js"></script>
+  <script src="photo-tool-ui.js"></script>
+  <script src="photo-layout.js"></script>
+  <script src="laser-pointer.js"></script>
+  <script src="photo-cards.js"></script>
+  <script src="photo-lightbox.js"></script>
+  <script src="asset-editor.js"></script>
+  <script src="cloudinary-photos.js"></script>
+  <script src="project-export.js"></script>
+  <script src="project-editor.js"></script>
+  <script src="edit-auth-config.js"></script>
+  <script src="edit-auth.js"></script>
+  <script src="screen-navigation.js"></script>
+  <script src="project-sharing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<!--
+End of index.html
+-----------------
+-->

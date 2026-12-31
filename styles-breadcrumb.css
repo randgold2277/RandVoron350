@@ -1,0 +1,92 @@
+﻿/*
+Start of styles-breadcrumb.css
+*/
+nav#breadcrumbs button.back-red:hover {
+  background: #dc2626;
+  border-color: #fca5a5;
+  color: #fff;
+}
+nav#breadcrumbs button.back-red {
+  background: #b91c1c;
+  border-color: #ef4444;
+  color: #fff;
+}
+.return-parent-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border: 2px solid var(--parent-stroke, #4f799e);
+  background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.22)), var(--parent-fill, #1f3347);
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 700;
+}
+nav#breadcrumbs button.return-parent-button {
+  color: #fff;
+}
+nav#breadcrumbs button.return-parent-button:hover {
+  border-color: color-mix(in srgb, var(--parent-stroke, #4f799e) 72%, white);
+  background: color-mix(in srgb, var(--parent-fill, #1f3347) 72%, white);
+  color: #fff;
+}
+.breadcrumb-ellipsis {
+  color: var(--muted);
+  font-weight: 700;
+  min-width: 34px;
+  padding: 4px 8px;
+  border: 1px solid #334563;
+  border-radius: 6px;
+  background: #172033;
+}
+.breadcrumb-overflow { position:relative; display:inline-flex; flex:0 0 auto; }
+nav#breadcrumbs .breadcrumb-ellipsis:hover,
+.outline-level-breadcrumb .breadcrumb-ellipsis:hover {
+  border-color:#93b4f3;
+  color:#fff;
+  background:#263247;
+}
+.breadcrumb-overflow-menu {
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:180px;
+  max-width:min(320px, 80vw);
+  max-height:260px;
+  overflow:auto;
+  padding:6px;
+  border:1px solid #334563;
+  border-radius:8px;
+  background:#111827;
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.breadcrumb-overflow-menu[hidden] { display:none; }
+.breadcrumb-overflow-menu button { width:100%; text-align:left; }
+.return-parent-button {
+  max-width:180px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.return-parent-button > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.home-return-button {
+  min-height: 44px;
+  font-size: 15px;
+}
+.return-home-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex: 0 0 24px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+/*
+End of styles-breadcrumb.css
+----------------------------
+*/

@@ -1,0 +1,161 @@
+﻿/*
+Start of styles-project.css
+*/
+.hero {
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 3px solid var(--hero-stroke, #4d78b0);
+  border-top-width: 6px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.32) 100%), var(--hero-fill, #172033);
+  color: var(--text-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hero h2 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-strong);
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+.card-box {
+  background: #131c2c;
+  border: 1px solid #2d3c54;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-box h3 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #97a4b8;
+}
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row > * { min-width: 0; }
+.row > .grow { flex: 1 1 160px; }
+.item-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a2438;
+  border: 1px solid #2e3e58;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.item-row a { color: #84addd; text-decoration: none; word-break: break-all; }
+.item-row a:hover { text-decoration: underline; }
+.notes-body { margin: 0; white-space: pre-wrap; line-height: 1.5; font-size: 14px; color: var(--text); }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.photo-tile {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #020617;
+}
+.photo-tile img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.photo-tile button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.78);
+}
+.tree-area {
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0 12px;
+}
+.tree-root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tree-root > .branch > .node-card {
+  width: min(350px, 100%);
+  padding: 13px 16px;
+  border-width: 3px;
+  border-top-width: 6px;
+  color: var(--text-strong);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.tree-root > .branch > .node-card .node-title {
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--text-strong);
+}
+.children-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  align-items: start;
+  gap: clamp(6px, 0.9vw, 12px);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px solid #2b384d;
+}
+.children-row > .branch > .node-card {
+  padding: clamp(9px, 0.85vw, 12px) clamp(10px, 0.9vw, 13px);
+  border-width: 2.5px;
+  border-top-width: 5px;
+  color: #c2ccd9;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.28) 100%), var(--node-fill, #1e293b);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+}
+.children-row > .branch > .node-card .node-title {
+  font-size: clamp(12px, 0.95vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #c2ccd9;
+}
+.children-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(6px, 0.7vw, 10px);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-left: 2px solid #2b384d;
+  padding-left: clamp(6px, 0.8vw, 10px);
+}
+.children-col > .branch > .node-card:has(+ .children-col) {
+  border-width: 2px;
+  border-left-width: 5px;
+  color: #bcc7d6;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.14) 100%), var(--node-fill, #1e293b);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.34);
+}
+/*
+End of styles-project.css
+-------------------------
+*/
