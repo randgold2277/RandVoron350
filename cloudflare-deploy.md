@@ -33,11 +33,15 @@ Do not use **Upload assets / Drag and drop**. That workflow supports only static
 
 - Framework preset: `None`
 - Build command: `npm run cloudflare:build`
-- Build output directory: `dist`
+- Deploy command: `npm run cloudflare:deploy`
+- In the newer UI with no Output directory field, the deploy script passes `dist` directly:
+  `npx wrangler pages deploy dist --project-name=randvoron350`
 - Deploy the entire repository, including `functions/api` and `functions/package.json`.
 - Do not use the drag-and-drop uploader shown in the Cloudflare dashboard.
 
 The build wrapper copies the deployable site into `dist` and deliberately omits the root `package.json`, which prevents Cloudflare Pages from mistaking this project for a Workers deployment. The `functions/package.json` remains inside `dist/functions`.
+
+If Cloudflare reports missing API-token credentials, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as encrypted build-environment secrets. The token needs **Cloudflare Pages: Edit** permission. These are deployment credentials only and must not be added to browser code.
 
 ## 3. Add KV for shared project syncing
 

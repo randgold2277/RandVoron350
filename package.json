@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "commonjs",
   "scripts": {
-    "cloudflare:build": "node cloudflare-build.js"
+    "cloudflare:build": "node cloudflare-build.js",
+    "cloudflare:deploy": "npm run cloudflare:build && npx wrangler@4.77.0 pages deploy dist --project-name=randvoron350"
   }
 }
