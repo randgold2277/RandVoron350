@@ -109,7 +109,7 @@ async function readSiteFiles() {
       try { files.push({ name: name, data: await (await (await root.getFileHandle(name)).getFile()).text() }); }
       catch (error) { if (error.name !== "NotFoundError") throw error; }
     }
-    ["cloudflare-deploy.md", "package.json", "package-lock.json", "functions/package.json", "functions/api/photos.js", "functions/api/project-state.js"].forEach(function (name) {
+    ["cloudflare-build.js", "cloudflare-deploy.md", "package.json", "package-lock.json", "functions/package.json", "functions/api/photos.js", "functions/api/project-state.js"].forEach(function (name) {
       files.pending = files.pending || [];
       files.pending.push(readSiteTextFile(root, name).then(function (data) {
         files.push({ name: name, data: data });
@@ -131,7 +131,7 @@ async function readSiteFiles() {
     if (!item.ok) throw new Error("Could not read " + name);
     files.push({ name: name, data: await item.text() });
   }
-  for (const name of ["cloudflare-deploy.md", "package.json", "package-lock.json", "functions/package.json", "functions/api/photos.js", "functions/api/project-state.js"]) {
+  for (const name of ["cloudflare-build.js", "cloudflare-deploy.md", "package.json", "package-lock.json", "functions/package.json", "functions/api/photos.js", "functions/api/project-state.js"]) {
     const item = await fetch(name);
     if (!item.ok) throw new Error("Could not read " + name);
     files.push({ name: name, data: await item.text() });

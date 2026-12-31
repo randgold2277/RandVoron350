@@ -32,12 +32,12 @@ Do not use **Upload assets / Drag and drop**. That workflow supports only static
 ## 2. Build configuration
 
 - Framework preset: `None`
-- Build command: none
-- Build output directory: `.` (the repository root)
+- Build command: `npm run cloudflare:build`
+- Build output directory: `dist`
 - Deploy the entire repository, including `functions/api` and `functions/package.json`.
 - Do not use the drag-and-drop uploader shown in the Cloudflare dashboard.
 
-This project intentionally has no root `wrangler.toml`; Pages dashboard bindings and environment variables are used instead.
+The build wrapper copies the deployable site into `dist` and deliberately omits the root `package.json`, which prevents Cloudflare Pages from mistaking this project for a Workers deployment. The `functions/package.json` remains inside `dist/functions`.
 
 ## 3. Add KV for shared project syncing
 
